@@ -1,5 +1,7 @@
 # Painel de retorno do investimento em aquisição de clientes (CAC)
 
+**Ferramentas:** ![SQL](https://img.shields.io/badge/SQL-336791?style=flat&logo=postgresql&logoColor=white) ![BigQuery](https://img.shields.io/badge/BigQuery-4285F4?style=flat&logo=googlebigquery&logoColor=white) ![Apps Script](https://img.shields.io/badge/Apps%20Script-4285F4?style=flat&logo=google&logoColor=white) ![HTML/JavaScript](https://img.shields.io/badge/HTML%2FJavaScript-F7DF1E?style=flat&logo=javascript&logoColor=white)
+
 Versão pública e **mascarada** de um projeto real de analytics: um dashboard que mostra se o investimento em aquisição de clientes se paga, em quanto tempo e com que risco.
 
 > As consultas deste repositório são **exemplos ilustrativos**, com nomes fictícios e regras simplificadas. Elas mostram a abordagem e as técnicas que usei, e não reproduzem as consultas, os dados nem as regras comerciais de nenhuma empresa.
