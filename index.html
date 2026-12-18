@@ -1965,21 +1965,21 @@ h1{font-size:30px;line-height:1.12;margin:0 0 12px;color:var(--green-950)}
             </div>
             <div class="churn-card cac-distribution">
               <div class="churn-card-head">
-                <div><h3>Distribuição e desempenho da carteira</h3><p>Clientes alocados no período selecionado e a primeira fatura de cada um.</p></div>
+                <div><h3>Distribuição e desempenho da carteira</h3><p>Clientes alocados no período selecionado e a primeira cobrança de cada um.</p></div>
                 <div class="churn-segment-switch" id="grpSwitch"><button class="active" type="button" data-g="parc">Parceiro</button><button type="button" data-g="disc">Distribuidora</button></div>
               </div>
               <div class="churn-grid churn-grid-two cac-distribution-grid cac-dist-cols">
                 <div class="cac-subcard">
                   <div class="churn-card-head">
                     <div><h3>Clientes por status</h3><p>Situação de cada cliente alocado; a soma é o total de clientes.</p></div>
-                    <div class="churn-legend cac-nowrap cac-status-legend"><span><i class="cac-st-act"></i>Ativos</span><span><i class="cac-st-churn"></i>Churn</span><span><i class="cac-st-wait"></i>Sem 1ª fatura</span></div>
+                    <div class="churn-legend cac-nowrap cac-status-legend"><span><i class="cac-st-act"></i>Ativos</span><span><i class="cac-st-churn"></i>Churn</span><span><i class="cac-st-wait"></i>Sem 1ª cobrança</span></div>
                   </div>
                   <div id="statusBars" class="cac-status-bars"></div>
                 </div>
                 <div class="cac-subcard">
-                  <div class="churn-card-head"><div><h3 id="perfTitle">Desempenho por parceiro</h3><p>Dados da primeira fatura. Taxas calculadas a partir de numeradores e denominadores, depois dos filtros.</p></div></div>
+                  <div class="churn-card-head"><div><h3 id="perfTitle">Desempenho por parceiro</h3><p>Dados da primeira cobrança. Taxas calculadas a partir de numeradores e denominadores, depois dos filtros.</p></div></div>
                   <div class="cac-table-wrap"><table class="cac-table">
-                    <thead><tr><th id="perfH">Parceiro</th><th>Clientes</th><th>Estimado (MWh)</th><th>Créditos 1ª fatura (MWh)</th><th>Ativação</th><th>Ativação sem churn</th><th>Inadimplência 1ª fatura</th><th>Tempo médio até 1ª fatura (meses)</th></tr></thead>
+                    <thead><tr><th id="perfH">Parceiro</th><th>Clientes</th><th>Estimado (MWh)</th><th>Créditos 1ª cobrança (MWh)</th><th>Ativação</th><th>Ativação sem churn</th><th>Inadimplência 1ª cobrança</th><th>Tempo médio até 1ª cobrança (meses)</th></tr></thead>
                     <tbody id="perfBody"></tbody><tfoot id="perfFoot"></tfoot></table></div>
                 </div>
               </div>
@@ -2033,8 +2033,8 @@ h1{font-size:30px;line-height:1.12;margin:0 0 12px;color:var(--green-950)}
               <dt>Cliente ativado</dt><dd>Cliente com pelo menos uma fatura válida (valor positivo, não cancelada) depois do mês de alocação. Faturas zeradas não ativam o cliente.</dd>
               <dt>Ativação / Ativação sem churn</dt><dd>Ativados ÷ adquiridos. A segunda taxa tira dos ativados quem já cancelou.</dd>
               <dt>Churn</dt><dd>Clientes cancelados ÷ adquiridos. Só conta o cancelamento a partir do mês de alocação, para não associar um cancelamento de ciclo anterior.</dd>
-              <dt>Inadimplência da 1ª fatura</dt><dd>Primeiras faturas vencidas e não pagas ÷ clientes ativados. Qualquer atraso, a partir de 1 dia após o vencimento.</dd>
-              <dt>Tempo até a 1ª fatura</dt><dd>Média de meses entre a alocação e a primeira fatura válida.</dd>
+              <dt>Inadimplência da 1ª cobrança</dt><dd>Primeiras faturas vencidas e não pagas ÷ clientes ativados. Qualquer atraso, a partir de 1 dia após o vencimento.</dd>
+              <dt>Tempo até a 1ª cobrança</dt><dd>Média de meses entre a alocação e a primeira cobrança válida.</dd>
               <dt>Contratado</dt><dd>Soma do valor investido na aquisição dos clientes alocados no período. CAC médio: contratado ÷ consumo estimado (R$/MWh).</dd>
               <dt>Payback</dt><dd>Faturamento pago acumulado da safra até o mês k ÷ valor contratado. Ao chegar a 100%, o investimento foi recuperado. A curva geral usa só safras que já têm k meses de histórico.</dd>
               <dt>Retenção</dt><dd>Clientes ainda não cancelados no mês k ÷ clientes da safra, só com safras que já chegaram a k.</dd>
@@ -2162,10 +2162,10 @@ function renderEvo(){
     var bh=t.est/top*ph;
     s.push('<rect x="'+(x(i)-bw/2)+'" y="'+(T+ph-bh)+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+PALE+'"><title>Alocados em '+mLabel(i)+": "+fd(t.est,1)+" MWh</title></rect>");
     s.push('<text x="'+x(i)+'" y="'+(T+ph-bh-5)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#2e5a4c">'+fi(t.est)+"</text>");
-    var a=t.act/t.n, d=rate(t.late,t.due); xa.push(x(i));ya.push(y2(a));yd.push(d==null?null:y2(d));ta.push("Ativação ("+mLabel(i)+"): "+fp(a));td.push("Inadimplência 1ª fatura ("+mLabel(i)+"): "+fp(d));
+    var a=t.act/t.n, d=rate(t.late,t.due); xa.push(x(i));ya.push(y2(a));yd.push(d==null?null:y2(d));ta.push("Ativação ("+mLabel(i)+"): "+fp(a));td.push("Inadimplência 1ª cobrança ("+mLabel(i)+"): "+fp(d));
   });
   lineSvg(s,xa,ya,GREEN);lineSvg(s,xa,yd,RED);
-  data.forEach(function(t,i){if(!t)return;var a=t.act/t.n,d=rate(t.late,t.due);s.push('<circle cx="'+x(i)+'" cy="'+y2(a)+'" r="3.2" fill="'+GREEN+'"><title>Ativação ('+mLabel(i)+"): "+fp(a)+"</title></circle>");if(d!=null)s.push('<circle cx="'+x(i)+'" cy="'+y2(d)+'" r="3.2" fill="'+RED+'"><title>Inadimplência 1ª fatura ('+mLabel(i)+"): "+fp(d)+"</title></circle>")});
+  data.forEach(function(t,i){if(!t)return;var a=t.act/t.n,d=rate(t.late,t.due);s.push('<circle cx="'+x(i)+'" cy="'+y2(a)+'" r="3.2" fill="'+GREEN+'"><title>Ativação ('+mLabel(i)+"): "+fp(a)+"</title></circle>");if(d!=null)s.push('<circle cx="'+x(i)+'" cy="'+y2(d)+'" r="3.2" fill="'+RED+'"><title>Inadimplência 1ª cobrança ('+mLabel(i)+"): "+fp(d)+"</title></circle>")});
   s.push("</svg>");$("evoChart").innerHTML=s.join("");
 }
 /* ---------- Visão Geral ---------- */
@@ -2176,7 +2176,7 @@ function renderGeral(){
   if(pt&&!pt.n)pt=null;
   var ac=rate(t.act,t.n), di=rate(t.late,t.due);
   $("kpisGeral").innerHTML=
-    kpi(IC.users,"Clientes adquiridos",fi(t.n),[delta(ct.n,pt&&pt.n,"pct",false,lab),note("Sem 1ª fatura: "+fi(t.noInv)+" clientes"),note("Churn antes da 1ª fatura: "+fi(t.churnPre),true)])+
+    kpi(IC.users,"Clientes adquiridos",fi(t.n),[delta(ct.n,pt&&pt.n,"pct",false,lab),note("Sem 1ª cobrança: "+fi(t.noInv)+" clientes"),note("Churn antes da 1ª cobrança: "+fi(t.churnPre),true)])+
     kpi(IC.target,"Consumo estimado",fd(t.est,1)+" MWh",[delta(ct.est,pt&&pt.est,"pct",false,lab),note("Clientes ativados: "+fd(t.estAct,1)+" MWh"),note("Clientes com churn: "+fd(t.estChurn,1)+" MWh",true)])+
     kpi('<b>↔</b>',"Consumo faturado",fd(t.credFirst,1)+" MWh",[delta(ct.credFirst,pt&&pt.credFirst,"pct",false,lab)])+
     kpi(IC.chk,"Ativação",fp(ac),[delta(rate(ct.act,ct.n),pt&&rate(pt.act,pt.n),"pp",false,lab),note("Sem churn: "+fp(rate(t.actNC,t.n)))])+
@@ -2189,7 +2189,7 @@ function renderGeral(){
   var names=grp=="parc"?PARC:DISC, key=grp=="parc"?"p":"d";
   var gr=names.map(function(nm,i){return [nm,agg(L.filter(function(u){return u[key]==i}))]}).filter(function(e){return e[1].n>0});
   $("perfTitle").textContent="Desempenho por "+(grp=="parc"?"parceiro":"distribuidora");$("perfH").textContent=grp=="parc"?"Parceiro":"Distribuidora";
-  $("statusBars").innerHTML=gr.length?gr.map(function(e){var m=e[1],parts=[["Ativos",m.act-(m.act-m.actNC),"cac-st-act"],["Churn",m.churn,"cac-st-churn"],["Sem 1ª fatura",m.noInv,"cac-st-wait"]];parts[0][1]=m.actNC;
+  $("statusBars").innerHTML=gr.length?gr.map(function(e){var m=e[1],parts=[["Ativos",m.act-(m.act-m.actNC),"cac-st-act"],["Churn",m.churn,"cac-st-churn"],["Sem 1ª cobrança",m.noInv,"cac-st-wait"]];parts[0][1]=m.actNC;
     var segs=parts.map(function(p){if(p[1]<=0)return "";var sh=p[1]/m.n;return '<div class="'+p[2]+'" style="width:'+sh*100+'%" title="'+p[0]+": "+fi(p[1])+" de "+fi(m.n)+" ("+fp(sh)+')">'+(sh>=.12?fp(sh):"")+"</div>"}).join("");
     return '<div class="cac-status-row"><div class="cac-status-label">'+e[0]+'</div><div class="cac-stack">'+segs+'</div><div class="cac-status-value">'+fi(m.n)+" clientes</div></div>"}).join(""):'<div class="cac-empty">Sem clientes alocados no período selecionado.</div>';
   function tr(nm,m,foot){return (foot?'<tr class="cac-total-row">':"<tr>")+"<td>"+nm+"</td><td>"+fi(m.n)+"</td><td>"+fd(m.est,1)+"</td><td>"+fd(m.credFirst,1)+'</td><td class="cac-good">'+fp(rate(m.act,m.n))+'</td><td class="cac-good">'+fp(rate(m.actNC,m.n))+'</td><td class="cac-bad">'+fp(rate(m.late,m.due))+"</td><td>"+(m.act?fd(m.mesesSum/m.act,1):"—")+"</td></tr>"}
@@ -2279,7 +2279,7 @@ var tab="geral";
 function setTab(v){tab=v;$("vGeral").classList.toggle("view-hidden",v!="geral");$("vFin").classList.toggle("view-hidden",v!="fin");
   document.querySelectorAll(".cac-view-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view==v)});
   $("pgTitle").textContent=v=="geral"?"Visão Geral":"Financeiro";
-  $("pgSub").textContent=v=="geral"?"Aquisição, ativação, consumo e inadimplência da primeira fatura dos clientes alocados no período selecionado.":"Valor contratado, faturamento, payback e churn dos clientes alocados no período selecionado.";render()}
+  $("pgSub").textContent=v=="geral"?"Aquisição, ativação, consumo e inadimplência da primeira cobrança dos clientes alocados no período selecionado.":"Valor contratado, faturamento, payback e churn dos clientes alocados no período selecionado.";render()}
 function render(){tab=="geral"?renderGeral():renderFin()}
 document.querySelectorAll(".cac-view-btn").forEach(function(b){b.onclick=function(){setTab(b.dataset.view)}});
 $("fFrom").onchange=function(){F.from=+this.value;if(F.from>F.to){F.to=F.from;$("fTo").value=F.to}render()};
@@ -2299,8 +2299,8 @@ setTab("geral");
 const defs={
 'Clientes adquiridos':'Quantidade de unidades consumidoras alocadas no período selecionado, incluindo clientes com churn.',
 'Consumo estimado':'Soma do consumo estimado mensal das unidades adquiridas, em MWh.',
-'Consumo faturado':'Soma dos créditos da primeira fatura dos clientes ativados, em MWh. Na base sintética, equivale ao consumo estimado desses clientes.',
-'Ativação':'Clientes com primeira fatura válida ÷ clientes adquiridos × 100. A linha sem churn considera somente ativados que não cancelaram.',
+'Consumo faturado':'Soma dos créditos da primeira cobrança dos clientes ativados, em MWh. Na base sintética, equivale ao consumo estimado desses clientes.',
+'Ativação':'Clientes com primeira cobrança válida ÷ clientes adquiridos × 100. A linha sem churn considera somente ativados que não cancelaram.',
 'Inadimplência*':'Primeiras faturas com atraso ÷ primeiras faturas já vencidas × 100. Considera atraso a partir de um dia.',
 'Contratado':'Soma do investimento inicial em CAC dos clientes selecionados. CAC médio = valor contratado ÷ consumo estimado em MWh.',
 'Faturamento pago':'Soma dos valores das faturas pagas dos clientes adquiridos no período, ao longo do histórico disponível.',

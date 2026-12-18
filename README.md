@@ -8,7 +8,7 @@ Versão pública e **mascarada** de um projeto real de analytics: um dashboard q
 
 ## O problema
 
-Parceiros investiam na aquisição de novos clientes e perguntavam se o retorno compensava. O acompanhamento era feito em mais de dez planilhas com estruturas diferentes e só olhava a primeira fatura.
+Parceiros investiam na aquisição de novos clientes e perguntavam se o retorno compensava. O acompanhamento era feito em mais de dez planilhas com estruturas diferentes e só olhava a primeira cobrança.
 
 ## A solução
 
@@ -18,7 +18,7 @@ Parceiros investiam na aquisição de novos clientes e perguntavam se o retorno 
 | Tabela | Grão | Para que serve |
 |---|---|---|
 | `cac_detalhe` | 1 linha por cliente x fatura | Concentra as regras de negócio em um só lugar |
-| `cac_visao_geral` | mês de entrada x parceiro x canal | Visão geral da carteira e da primeira fatura |
+| `cac_visao_geral` | mês de entrada x parceiro x canal | Visão geral da carteira e da primeira cobrança |
 | `cac_financeiro` | 2 tipos de linha: cliente e fatura | Visão financeira: retorno e payback por safra |
 
 3. Dashboard em HTML, CSS e JavaScript consumindo os dados em JSON.

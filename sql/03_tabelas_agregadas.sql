@@ -9,7 +9,7 @@
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- A) Visão geral da carteira (primeira fatura)
+-- A) Visão geral da carteira (primeira cobrança)
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE TABLE `my-project.analytics.cac_visao_geral` AS
 WITH uma_linha_por_cliente AS (
